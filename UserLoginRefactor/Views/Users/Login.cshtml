@@ -1,0 +1,39 @@
+﻿@model UserLoginRefactor.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h1>Login через PasswordHash</h1>
+
+<p>Програма шукає користувача за Email, хешує введений пароль та порівнює його з PasswordHash.</p>
+
+@if (ViewBag.Message != null)
+{
+    <p>@ViewBag.Message</p>
+}
+
+@using (Html.BeginForm("Login", "Users", FormMethod.Post))
+{
+    <p>
+        @Html.LabelFor(model => model.Email, "Email")
+        <br />
+        @Html.TextBoxFor(model => model.Email)
+        <br />
+        @Html.ValidationMessageFor(model => model.Email)
+    </p>
+
+    <p>
+        @Html.LabelFor(model => model.Password, "Пароль")
+        <br />
+        @Html.PasswordFor(model => model.Password)
+        <br />
+        @Html.ValidationMessageFor(model => model.Password)
+    </p>
+
+    <button type="submit">Увійти</button>
+}
+
+<p>
+    <a href="/Users/LoginByInitialPassword">Перевірка за початковим паролем</a>
+</p>

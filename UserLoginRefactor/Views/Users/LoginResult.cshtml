@@ -1,0 +1,42 @@
+﻿@model UserLoginRefactor.Models.User
+
+@{
+    ViewData["Title"] = "Результат Login";
+}
+
+<h1>Результат входу</h1>
+
+@if (ViewBag.Message != null)
+{
+    <h2>@ViewBag.Message</h2>
+}
+
+<p>Вхід успішний. Дані користувача:</p>
+
+<p>
+    <b>ID:</b> @Model.Id
+</p>
+
+<p>
+    <b>Ім'я:</b> @Model.FirstName
+</p>
+
+<p>
+    <b>Прізвище:</b> @Model.LastName
+</p>
+
+<p>
+    <b>Email:</b> @Model.Email
+</p>
+
+<p>
+    <b>PasswordHash:</b> @Model.PasswordHash
+</p>
+
+<p>
+    <b>Дата створення:</b> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+</p>
+
+<p>
+    <a href="/Users/Login">Повернутися до Login</a>
+</p>

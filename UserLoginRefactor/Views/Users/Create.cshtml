@@ -1,0 +1,53 @@
+﻿@model UserLoginRefactor.Models.CreateUserViewModel
+
+@{
+    ViewData["Title"] = "Додати користувача";
+}
+
+<h1>Додати користувача</h1>
+
+@if (ViewBag.Message != null)
+{
+    <p>@ViewBag.Message</p>
+}
+
+@using (Html.BeginForm("Create", "Users", FormMethod.Post))
+{
+    <p>
+        @Html.LabelFor(model => model.FirstName, "Ім'я")
+        <br />
+        @Html.TextBoxFor(model => model.FirstName)
+        <br />
+        @Html.ValidationMessageFor(model => model.FirstName)
+    </p>
+
+    <p>
+        @Html.LabelFor(model => model.LastName, "Прізвище")
+        <br />
+        @Html.TextBoxFor(model => model.LastName)
+        <br />
+        @Html.ValidationMessageFor(model => model.LastName)
+    </p>
+
+    <p>
+        @Html.LabelFor(model => model.Email, "Email")
+        <br />
+        @Html.TextBoxFor(model => model.Email)
+        <br />
+        @Html.ValidationMessageFor(model => model.Email)
+    </p>
+
+    <p>
+        @Html.LabelFor(model => model.Password, "Початковий пароль")
+        <br />
+        @Html.PasswordFor(model => model.Password)
+        <br />
+        @Html.ValidationMessageFor(model => model.Password)
+    </p>
+
+    <button type="submit">Додати</button>
+}
+
+<p>
+    <a href="/Users/Index">До списку користувачів</a>
+</p>
